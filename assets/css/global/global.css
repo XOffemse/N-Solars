@@ -1,0 +1,104 @@
+  :root {
+    --primary-blue: #0056b3;
+    --accent-yellow: #f9b233;
+    --dark-gray: #222;
+    --light-bg: #ffffff;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-family);
+    background: var(--light-bg);
+    color: var(--dark-gray);
+  }
+
+  ul, ol {
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .section-divider {
+    border: none;
+    height: 4px; /* slightly taller for visibility */
+    width: 100%;
+    background: linear-gradient(to right, var(--primary-blue), #003d80);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* subtle depth */
+    border-radius: 2px; /* slight rounding for modern look */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  
+/* ==========================
+   GLOBAL INTERACTIVE ELEMENT RESET
+========================== */
+
+/* Remove blue tap highlight and outline for clickable elements */
+a, button, input, textarea, select, .mobile-menu-icon, .mobile-close-icon {
+  -webkit-tap-highlight-color: transparent; /* Safari/iOS */
+  outline: none;                             /* Remove focus outline */
+  -webkit-user-select: none;                 /* Prevent selection on tap */
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Optional: prevent focus outline entirely for keyboard users (use carefully) */
+a:focus, button:focus, input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+
+/* Remove default click/active effect on links and icons */
+a:active, button:active, .mobile-menu-icon:active, .mobile-close-icon:active {
+  transform: none;
+  background: none;
+}
+
+
+/* ==========================
+   GLOBAL FADE-IN EFFECT (PRO VERSION)
+========================== */
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98); /* subtle scale for depth */
+  visibility: hidden;
+  transition: opacity 0.8s cubic-bezier(0.6, 0.05, 0.01, 0.9),
+              transform 0.8s cubic-bezier(0.6, 0.05, 0.01, 0.9);
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+/* Optional: stagger fade for child elements inside a section */
+.fade-in-section > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-section.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--stagger-index) * 0.15s);
+}

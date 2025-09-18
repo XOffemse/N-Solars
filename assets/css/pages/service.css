@@ -1,0 +1,120 @@
+/* ==========================
+   SERVICES SECTION BASE
+========================== */
+.services {
+  padding: 80px 20px;
+  background: var(--light-bg);
+  font-family: var(--font-family);
+}
+
+.services .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 900;
+  color: var(--primary-blue);
+  margin-bottom: 50px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* ==========================
+   SERVICE CARD
+========================== */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--dark-gray);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.service-card i {
+  font-size: 48px;
+  color: var(--primary-blue);
+  margin-bottom: 20px;
+  transition: color 0.3s ease;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dark-gray);
+}
+
+/* Hover Effects: shadow + icon color */
+.service-card:hover {
+  box-shadow: 0 25px 60px rgba(0,85,170,0.25); /* subtle blue glow */
+}
+
+.service-card:hover i {
+  color: var(--accent-yellow);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .services h2 {
+    font-size: clamp(28px, 6vw, 36px);
+    margin-bottom: 40px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .services h2 {
+    font-size: clamp(24px, 7vw, 32px);
+    margin-bottom: 30px;
+  }
+
+  .service-card {
+    padding: 25px 15px;
+  }
+
+  .service-card i {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .service-card p {
+    font-size: 15px;
+  }
+}

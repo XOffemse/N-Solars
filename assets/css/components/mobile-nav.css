@@ -1,0 +1,207 @@
+/* ==========================
+   MOBILE NAV SLIDER
+========================== */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: -270px; /* hidden by default */
+  width: 245px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  transition: left 0.3s ease;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Active state */
+.mobile-nav.active {
+  left: 0;
+}
+
+
+/* ==========================
+   MOBILE NAV TOP (Logo + Close)
+========================== */
+.mobile-nav-top {
+  display: flex;
+  justify-content: space-between; /* logo left, close icon right */
+  align-items: center; /* vertical alignment */
+  height: 70px; /* same as main header */
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+
+/* Logo inside slider */
+.mobile-logo h1 {
+  font-family: var(--font-family);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--primary-blue);
+  font-size: 28px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeDown 0.7s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.mobile-logo span {
+  color: var(--accent-yellow);
+}
+
+.mobile-logo a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
+
+/* Close icon aligned with logo */
+.mobile-close-icon {
+  font-size: 36px;
+  font-weight: 300;
+  cursor: pointer;
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeDown 0.7s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+.mobile-close-icon:hover {
+  color: var(--accent-yellow);
+  transform: scale(1.1);
+}
+
+/* ==========================
+   MOBILE NAV LINKS
+========================== */
+.mobile-nav ul {
+  list-style: none;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mobile-nav ul li {
+  opacity: 0;
+  transform: translateY(-15px);
+  animation: fadeDown 0.6s ease-out forwards;
+}
+
+.mobile-nav ul li:nth-child(1) { animation-delay: 0.6s; }
+.mobile-nav ul li:nth-child(2) { animation-delay: 0.75s; }
+.mobile-nav ul li:nth-child(3) { animation-delay: 0.9s; }
+.mobile-nav ul li:nth-child(4) { animation-delay: 1.05s; }
+.mobile-nav ul li:nth-child(5) { animation-delay: 1.2s; }
+
+.mobile-nav ul li a {
+  display: block;
+  padding: 14px 15px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark-gray);
+  border-radius: 12px;
+  transition: all 0.3s ease, transform 0.2s ease;
+}
+
+.mobile-nav ul li a:hover {
+  color: var(--primary-blue);
+  background: rgba(0, 86, 179, 0.05); /* subtle background */
+  transform: none;
+  padding-left: 15px;
+}
+
+/* ==========================
+   MOBILE MENU ICON
+========================== */
+.mobile-menu-icon {
+  display: none; /* hidden on desktop */
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%) translateY(-20px);
+  cursor: pointer;
+  z-index: 10001;
+  font-size: 28px;
+  color: var(--primary-blue);
+  transition: all 0.3s ease;
+
+  /* Animation */
+  opacity: 0;
+  animation: fadeDownMenu 0.7s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.mobile-menu-icon i {
+  pointer-events: none;
+}
+
+.mobile-menu-icon:hover {
+  color: var(--accent-yellow);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* ==========================
+   KEYFRAMES
+========================== */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateY(0);
+  }
+}
+
+/* ==========================
+   RESPONSIVE MOBILE ADJUSTMENTS
+========================== */
+@media (max-width: 992px) {
+  .mobile-menu-icon { display: block; }
+  .nav, .header-cta { display: none; }
+  .mobile-logo h1 { font-size: 28px; }
+  .mobile-close-icon { font-size: 45px; }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-icon { font-size: 26px; }
+  .mobile-logo h1 { font-size: 26px; }
+  .mobile-close-icon { font-size: 45px; }
+}
+
+@media (max-width: 480px) {
+  .mobile-menu-icon { font-size: 24px; }
+  .mobile-logo h1 { font-size: 28px; }
+  .mobile-close-icon { font-size: 45px; margin-top: -1px; }
+}
